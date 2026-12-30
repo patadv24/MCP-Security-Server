@@ -1,4 +1,4 @@
 mcp==2.2.0
-requests
-python-dotenv
-pytest
+requests==2.34.2
+python-dotenv==1.2.5
+pytest==9.2.0

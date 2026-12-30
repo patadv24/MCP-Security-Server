@@ -3,7 +3,6 @@ import logging
 from src.security_mcp.tools.dns import resolve_dns
 from src.security_mcp.tools.ip import analyze_ip
 
-
 logger = logging.getLogger(__name__)
 
 

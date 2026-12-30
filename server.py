@@ -1,11 +1,11 @@
 from mcp.server import MCPServer
 
-from src.security_mcp.tools.ip import analyze_ip
-from src.security_mcp.tools.hash import analyze_hash
-from src.security_mcp.tools.dns import resolve_dns
-from src.security_mcp.tools.investigation import investigate_domain
 from src.security_mcp.logging_config import configure_logging
+from src.security_mcp.tools.dns import resolve_dns
+from src.security_mcp.tools.hash import analyze_hash
 from src.security_mcp.tools.indicator import analyze_indicator
+from src.security_mcp.tools.investigation import investigate_domain
+from src.security_mcp.tools.ip import analyze_ip
 
 configure_logging()
 

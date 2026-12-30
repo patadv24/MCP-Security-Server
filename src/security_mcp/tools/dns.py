@@ -1,16 +1,14 @@
 import logging
 import socket
 
-
 logger = logging.getLogger(__name__)
 
 
 def resolve_dns(domain: str) -> dict:
     """Resolve a domain name to its IPv4 and IPv6 addresses."""
+    domain = domain.strip().rstrip(".") if isinstance(domain, str) else ""
 
-    domain = domain.strip()
-
-    if not domain:
+    if not domain or any(ch.isspace() for ch in domain):
         return {
             "valid": False,
             "error": "Domain cannot be empty",
@@ -49,10 +47,10 @@ def resolve_dns(domain: str) -> dict:
         }
 
     except socket.gaierror as error:
-        logger.warning("DNS resolution failed")
+        logger.warning("DNS resolution failed: %s", type(error).__name__)
 
         return {
             "domain": domain,
             "valid": False,
-            "error": f"DNS resolution failed: {error}",
+            "error": f"DNS resolution failed: {type(error).__name__}",
         }

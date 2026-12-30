@@ -54,22 +54,45 @@ def test_ip_indicator(monkeypatch):
 
 def test_hash_indicator():
     result = analyze_indicator(
-        "5d41402abc4b2a76b9719d911017c592"
+        "5d41402abc4b2a76b9719d911017c592",
+        external_lookup=False,
     )
 
     assert result["valid"] is True
     assert result["type"] == "hash"
 
 
-def test_domain_indicator():
-    result = analyze_indicator("example.com")
+def test_domain_indicator(monkeypatch):
+    monkeypatch.setattr(
+        "src.security_mcp.tools.indicator.investigate_domain",
+        lambda domain: {
+            "domain": domain,
+            "valid": True,
+            "resolved_ipv4": ["93.184.216.34"],
+            "resolved_ipv6": [],
+            "ip_analysis": [],
+        },
+    )
+
+    result = analyze_indicator("example.com", external_lookup=False)
 
     assert result["valid"] is True
     assert result["type"] == "domain"
 
 
-def test_subdomain_indicator():
-    result = analyze_indicator("sub.example.com")
+def test_subdomain_indicator(monkeypatch):
+    monkeypatch.setattr(
+        "src.security_mcp.tools.indicator.investigate_domain",
+        lambda domain: {
+            "domain": domain,
+            "valid": True,
+            "resolved_ipv4": ["93.184.216.34"],
+            "resolved_ipv6": [],
+            "ip_analysis": [],
+        },
+    )
+
+    result = analyze_indicator("sub.example.com", external_lookup=False)
 
     assert result["valid"] is True
     assert result["type"] == "domain"
@@ -256,7 +279,18 @@ def test_indicator_normalizes_ip_whitespace(monkeypatch):
     assert result["type"] == "ip"
     assert result["indicator"] == "8.8.8.8"
 
-def test_indicator_normalizes_domain():
+def test_indicator_normalizes_domain(monkeypatch):
+    monkeypatch.setattr(
+        "src.security_mcp.tools.indicator.investigate_domain",
+        lambda domain: {
+            "domain": domain,
+            "valid": True,
+            "resolved_ipv4": ["93.184.216.34"],
+            "resolved_ipv6": [],
+            "ip_analysis": [],
+        },
+    )
+
     result = analyze_indicator(
         " EXAMPLE.COM. ",
         external_lookup=False,
