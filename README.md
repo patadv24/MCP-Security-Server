@@ -1,6 +1,7 @@
 # Security MCP Server
 
 [![CI](https://github.com/patadv24/MCP-Security-Server/actions/workflows/ci.yml/badge.svg)](https://github.com/patadv24/MCP-Security-Server/actions/workflows/ci.yml)
+[![Agensi Skill](https://img.shields.io/badge/Agensi-Live%20Skill-0EA5E9.svg)](https://www.agensi.io/skills/security-ioc-triage-ip-domain-hash)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A Python **Model Context Protocol (MCP)** server that exposes standardized local Indicator of Compromise (IOC) analysis tools to AI clients, with optional, privacy-aware **VirusTotal v3** enrichment.
